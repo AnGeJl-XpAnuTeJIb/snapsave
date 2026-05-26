@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SnapSave - Скачивание видео с YouTube</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark-theme">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glassmorphism">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="bi bi-lightning-charge text-danger me-2 fs-4"></i>
+                SnapSave
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero-section text-center">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <span class="badge bg-danger bg-opacity-10 text-danger mb-4 px-4 py-2 rounded-pill">
+                            <i class="bi bi-lightning-charge me-1"></i> БЕСПЛАТНО И БЕЗ РЕГИСТРАЦИИ
+                        </span>
+                        <h1 class="display-4 fw-bold mb-3 gradient-text">
+                            Скачивай видео с YouTube мгновенно
+                        </h1>
+                        <p class="lead text-muted mb-5">
+                            Быстрый и простой загрузчик видео. Сохраняй ролики и Shorts в MP4 или MP3.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 col-md-9">
+                        <div class="input-block glassmorphism p-1 rounded-pill shadow-lg">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-transparent border-0 text-muted ps-3">
+                                    <i class="bi bi-link-45deg fs-5"></i>
+                                </span>
+                                <input type="text" id="videoUrl" 
+                                        class="form-control bg-transparent border-0 text-white shadow-none fs-6" 
+                                        placeholder="Вставь ссылку на YouTube..."
+                                        autocomplete="off"
+                                        autocorrect="off"
+                                        autocapitalize="off"
+                                        spellcheck="false"
+                                        enterkeyhint="go"
+                                        aria-label="Ссылка YouTube">
+                                <button class="btn btn-danger rounded-pill px-4 m-1 d-flex align-items-center" 
+                                        id="downloadBtn" 
+                                        type="button">
+                                    <i class="bi bi-download me-2"></i> Скачать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section mt-5" id="resultSection" style="display: none;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center py-5" id="loaderContainer" style="display: none;">
+                        <div class="spinner">
+                            <div class="spinner-inner"></div>
+                        </div>
+                        <p class="text-muted mt-3">Загружаем информацию о видео...</p>
+                    </div>
+
+                    <div class="col-lg-8" id="videoCardContainer" style="display: none;">
+                        <div class="card video-card glassmorphism-card rounded-4 overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-md-5">
+                                    <div class="thumbnail-wrapper position-relative">
+                                        <img id="videoThumbnail" src="" alt="Превью" class="img-fluid w-100 h-100 object-fit-cover">
+                                        <span class="badge bg-dark bg-opacity-75 rounded-pill position-absolute bottom-0 end-0 m-2 px-2 py-1" id="videoDuration">
+                                            00:00
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="card-body d-flex flex-column h-100 p-4">
+                                        <h5 class="card-title fw-bold mb-2" id="videoTitle">Название видео</h5>
+                                        <p class="card-text text-muted small mb-3">
+                                            <i class="bi bi-person-circle me-1"></i> 
+                                            <span id="videoAuthor">Автор</span>
+                                        </p>
+                                        
+                                        <div class="mt-auto">
+                                            <p class="small fw-semibold text-uppercase text-muted mb-2">
+                                                <i class="bi bi-camera-video me-1"></i> Видео MP4
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2 mb-3" id="mp4Buttons">
+                                                <button class="btn btn-outline-danger btn-sm rounded-pill px-3" disabled>
+                                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                                    Загрузка качеств...
+                                                </button>
+                                            </div>
+                                            
+                                            <p class="small fw-semibold text-uppercase text-muted mb-2">
+                                                <i class="bi bi-music-note-beamed me-1"></i> Аудио MP3
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2" id="mp3Buttons">
+                                                <button class="btn btn-danger rounded-pill px-4 download-mp3-btn">
+                                                    <i class="bi bi-music-note-beamed me-1"></i> Скачать MP3
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-outline-light btn-sm rounded-pill px-4" id="copyLinkBtn">
+                                <i class="bi bi-clipboard me-1"></i> Копировать ссылку
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8" id="errorContainer" style="display: none;">
+                        <div class="card glassmorphism-card rounded-4 text-center p-5 border-danger border-opacity-25">
+                            <i class="bi bi-exclamation-triangle text-danger display-1 mb-3"></i>
+                            <h4 class="text-white">Ой! Что-то пошло не так</h4>
+                            <p class="text-muted" id="errorMessage">Неверная ссылка или видео недоступно.</p>
+                            <button class="btn btn-outline-danger rounded-pill px-4" onclick="resetApp()">
+                                <i class="bi bi-arrow-repeat me-1"></i> Попробовать снова
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer mt-5 py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-lightning-charge text-danger me-1"></i> 
+                        SnapSave &copy; 2026. Только для личного использования.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <a href="#" class="text-muted me-3 fs-5 social-link"><i class="bi bi-github"></i></a>
+                    <a href="#" class="text-muted me-3 fs-5 social-link"><i class="bi bi-discord"></i></a>
+                    <a href="#" class="text-muted fs-5 social-link"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast glassmorphism-card text-white" role="alert">
+            <div class="toast-header bg-transparent text-white border-secondary">
+                <i class="bi bi-info-circle text-danger me-2"></i>
+                <strong class="me-auto">SnapSave</strong>
+                <small class="text-muted">только что</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Уведомление
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
